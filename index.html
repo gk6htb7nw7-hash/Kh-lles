@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mes Colles • EC1A (Groupe A1)</title>
+
+  <!-- Configuration PWA iOS (Écran d'accueil iPhone) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mes Colles" />
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+
+  <!-- Manifest PWA embarqué en Data URI pour installation autonome -->
+  <link rel="manifest" id="pwa-manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Mes%20Colles%20%E2%80%A2%20EC1A%20(A1)%22%2C%22short_name%22%3A%22Mes%20Colles%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F2F2F7%22%2C%22theme_color%22%3A%22%23007AFF%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Cdefs%253E%253ClinearGradient%2520id%3D%27g%27%2520x1%3D%270%27%2520y1%3D%270%27%2520x2%3D%271%27%2520y2%3D%271%27%253E%253Cstop%2520offset%3D%270%2525%27%2520stop-color%3D%27%23007AFF%27%2F%253E%253Cstop%2520offset%3D%27100%2525%27%2520stop-color%3D%27%235856D6%27%2F%253E%253C%2FlinearGradient%253E%253C%2Fdefs%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27112%27%2520fill%3D%27url(%2523g)%27%2F%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27220%27%2520font-family%3D%27-apple-system%2CBlinkMacSystemFont%2Csans-serif%27%2520font-size%3D%2792%27%2520font-weight%3D%27800%27%2520fill%3D%27white%27%2520text-anchor%3D%27middle%27%253EEC1A%253C%2Ftext%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27375%27%2520font-family%3D%27-apple-system%2CBlinkMacSystemFont%2Csans-serif%27%2520font-size%3D%27136%27%2520font-weight%3D%27900%27%2520fill%3D%27%2523FFD60A%27%2520text-anchor%3D%27middle%27%253EA1%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+
+  <!-- Icône Apple Touch Icon haute définition générée en PNG via Canvas au démarrage + SVG fallback -->
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23007AFF'/%3E%3Cstop offset='100%25' stop-color='%235856D6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='78' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='32' font-weight='800' fill='white' text-anchor='middle'%3EEC1A%3C/text%3E%3Ctext x='90' y='132' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='48' font-weight='900' fill='%23FFD60A' text-anchor='middle'%3EA1%253C/text%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        darkMode: 'media',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'sans-serif'],
+            },
+            colors: {
+              ios: {
+                bg: '#F2F2F7',
+                darkBg: '#000000',
+                card: '#FFFFFF',
+                darkCard: '#1C1C1E',
+                elevated: '#2C2C2E',
+                blue: '#007AFF',
+                indigo: '#5856D6',
+              }
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- CSS de secours autonome (garantit un rendu propre même 100% hors-ligne sans CDN Tailwind) -->
+  <style>
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --bg-main: #F2F2F7;
+      --bg-card: #FFFFFF;
+      --text-main: #111827;
+      --border-subtle: rgba(0, 0, 0, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-main: #000000;
+        --bg-card: #1C1C1E;
+        --text-main: #F3F4F6;
+        --border-subtle: rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      overscroll-behavior-y: none;
+      padding-top: var(--sat);
+      padding-bottom: calc(96px + var(--sab));
+    }
+
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .ios-blur {
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .tap-scale {
+      transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease;
+      cursor: pointer;
+    }
+    .tap-scale:active {
+      transform: scale(0.965);
+    }
+
+    @keyframes checkPop {
+      0% { transform: scale(0.8); }
+      50% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+    .check-pop {
+      animation: checkPop 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  </style>
+</head>
+
+<body class="bg-ios-bg dark:bg-ios-darkBg text-gray-900 dark:text-gray-100 font-sans antialiased selection:bg-blue-500/20">
+
+  <!-- ==================== HEADER STICKY STYLE iOS ==================== -->
+  <header class="sticky top-0 z-30 ios-blur bg-ios-bg/85 dark:bg-ios-darkBg/85 border-b border-black/5 dark:border-white/10">
+    <div class="max-w-[430px] mx-auto px-4 pt-3 pb-2.5 space-y-2.5">
+      <!-- Ligne titre + indicateur hors-ligne + badge moyenne générale -->
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold tracking-wide uppercase bg-blue-600/15 text-blue-600 dark:text-blue-400">
+              EC1A • Groupe A1
+            </span>
+            <span class="text-[11px] font-semibold text-gray-500 dark:text-gray-400">
+              ESH • Espagnol
+            </span>
+            <span id="offlineBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-700 dark:text-amber-300">
+              Hors-ligne
+            </span>
+          </div>
+          <h1 id="headerTitle" class="text-2xl font-black tracking-tight mt-0.5">Mes Colles</h1>
+        </div>
+
+        <!-- Indicateur Moyenne Générale cliquable vers l'onglet Moyennes -->
+        <button onclick="switchTab('grades')" id="headerAvgBadge" class="tap-scale flex items-center gap-2 px-3 py-2 rounded-2xl bg-white dark:bg-ios-darkCard border border-black/5 dark:border-white/10 shadow-2xs">
+          <div class="text-right">
+            <span class="block text-[9px] font-extrabold uppercase tracking-wider text-gray-400">Moyenne</span>
+            <span id="headerAvgValue" class="text-sm font-black text-gray-800 dark:text-white">-- / 20</span>
+          </div>
+          <span id="headerAvgDot" class="w-2.5 h-2.5 rounded-full bg-gray-300"></span>
+        </button>
+      </div>
+
+      <!-- Barre de progression annuelle -->
+      <div class="bg-white/85 dark:bg-ios-darkCard/90 rounded-2xl p-2.5 border border-black/5 dark:border-white/10">
+        <div class="flex items-center justify-between text-[11px] font-extrabold mb-1.5">
+          <span id="progressLabel" class="text-gray-700 dark:text-gray-200">24 / 60 validées (40%)</span>
+          <span id="gradedCountHeader" class="text-blue-600 dark:text-blue-400">0 notée</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-gray-200 dark:bg-white/10 overflow-hidden">
+          <div id="progressBar" class="h-full rounded-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-all duration-300" style="width: 40%;"></div>
+        </div>
+      </div>
+
+      <!-- Filtre rapide par matière (visible sur À venir et Toute l'année) -->
+      <div id="globalSubjectBar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <!-- Injecté par JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CONTENU PRINCIPAL ==================== -->
+  <main class="max-w-[430px] mx-auto px-4 pt-4 space-y-5">
+
+    <!-- ==================== VUE 1 : À VENIR ==================== -->
+    <section id="view-upcoming" class="space-y-5">
+      <!-- Carte Hero : Prochaine colle -->
+      <div id="heroNextColle"></div>
+
+      <!-- Liste chronologique des semaines à venir -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-base font-extrabold tracking-tight">Planning à venir</h2>
+          <span id="upcomingCounter" class="text-xs font-extrabold text-blue-600 dark:text-blue-400"></span>
+        </div>
+        <div id="upcomingWeeksContainer" class="space-y-3.5">
+          <!-- Injecté par JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VUE 2 : TOUTE L'ANNÉE (30 SEMAINES / 60 COLLES) ==================== -->
+    <section id="view-all" class="hidden space-y-4">
+      <!-- Recherche + Filtre Notées / Non notées -->
+      <div class="bg-white dark:bg-ios-darkCard rounded-2xl p-3.5 shadow-2xs border border-black/5 dark:border-white/10 space-y-3">
+        <div class="relative">
+          <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+          <input id="searchInput" type="text" oninput="handleSearch(this.value)" placeholder="Rechercher prof, salle, semaine, sujet..." class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-ios-bg dark:bg-black/40 text-xs font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <!-- Filtre Notées / Non notées -->
+        <div class="grid grid-cols-3 gap-1.5 bg-ios-bg dark:bg-black/40 p-1 rounded-xl">
+          <button onclick="setGradeFilter('all')" id="gf-all" class="tap-scale py-1.5 rounded-lg text-[11px] font-extrabold bg-white dark:bg-ios-elevated text-gray-900 dark:text-white shadow-2xs">
+            Toutes (60)
+          </button>
+          <button onclick="setGradeFilter('graded')" id="gf-graded" class="tap-scale py-1.5 rounded-lg text-[11px] font-bold text-gray-500 dark:text-gray-400">
+            Notées
+          </button>
+          <button onclick="setGradeFilter('ungraded')" id="gf-ungraded" class="tap-scale py-1.5 rounded-lg text-[11px] font-bold text-gray-500 dark:text-gray-400">
+            Non notées
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 text-xs pt-0.5">
+          <span id="allFilteredLabel" class="font-bold text-gray-500 dark:text-gray-400">60 colles affichées</span>
+          <div class="flex items-center gap-1.5">
+            <button onclick="checkAllPast()" class="tap-scale px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-extrabold text-[11px]">
+              Cocher passées
+            </button>
+            <button onclick="askResetAll()" class="tap-scale px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 font-extrabold text-[11px]">
+              Réinit.
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="allWeeksContainer" class="space-y-3.5">
+        <!-- Injecté par JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VUE 3 : MOYENNES & NOTES /20 ==================== -->
+    <section id="view-grades" class="hidden space-y-5">
+      <!-- Carte Synthèse Globale -->
+      <div id="gradesOverviewCard"></div>
+
+      <!-- Détail par Matière -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-base font-extrabold tracking-tight">Moyennes par matière</h2>
+          <span class="text-[11px] font-bold text-gray-400">6 matières</span>
+        </div>
+        <div id="subjectAveragesContainer" class="space-y-3">
+          <!-- Injecté par JS -->
+        </div>
+      </div>
+
+      <!-- Historique chronologique des notes -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-base font-extrabold tracking-tight">Historique des notes</h2>
+          <span id="gradedHistoryCount" class="text-xs font-extrabold text-blue-600 dark:text-blue-400"></span>
+        </div>
+        <div id="gradedHistoryContainer" class="space-y-2.5">
+          <!-- Injecté par JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VUE 4 : iPHONE & SYNC ==================== -->
+    <section id="view-ios" class="hidden space-y-5">
+
+      <!-- DIAGNOSTIC DE STOCKAGE & MODE APPLI -->
+      <div id="storageStatusBanner" class="bg-white dark:bg-ios-darkCard rounded-3xl p-4 shadow-2xs border border-black/5 dark:border-white/10 space-y-2">
+        <!-- Injecté par JS -->
+      </div>
+
+      <!-- OPTION 1 : INSTALLATION SUR L'ÉCRAN D'ACCUEIL iPHONE -->
+      <div class="bg-white dark:bg-ios-darkCard rounded-3xl p-5 shadow-2xs border border-black/5 dark:border-white/10 space-y-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
+            Icône sur l'écran d'accueil iPhone
+          </span>
+          <h3 class="text-base font-black">Installer « Mes Colles » comme une app</h3>
+        </div>
+
+        <div class="space-y-2.5 text-xs text-gray-600 dark:text-gray-300 bg-ios-bg dark:bg-black/40 p-3.5 rounded-2xl">
+          <p class="font-extrabold text-gray-900 dark:text-white">Méthode recommandée (100% persistante) :</p>
+          <div class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-extrabold flex items-center justify-center shrink-0 text-[10px]">1</span>
+            <p>Sur ton Mac ou iPhone, glisse ce fichier <code>.html</code> sur <strong>app.netlify.com/drop</strong> (ou <strong>tiiny.host</strong>) pour obtenir un lien <code>https://</code> gratuit en 15 secondes.</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-extrabold flex items-center justify-center shrink-0 text-[10px]">2</span>
+            <p>Ouvre ce lien dans <strong>Safari</strong> sur ton iPhone.</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-extrabold flex items-center justify-center shrink-0 text-[10px]">3</span>
+            <p>Appuie sur <strong>Partager</strong> (carré avec flèche vers le haut en bas de Safari) → <strong>« Sur l'écran d'accueil »</strong> → <strong>« Ajouter »</strong>.</p>
+          </div>
+        </div>
+
+        <button onclick="downloadStandaloneHTML()" class="tap-scale w-full py-3.5 px-4 rounded-2xl bg-emerald-600 text-white font-extrabold text-xs shadow-xs flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Télécharger une copie autonome (.html)</span>
+        </button>
+      </div>
+
+      <!-- OPTION 2 : CALENDRIER APPLE (.ICS) -->
+      <div class="bg-gradient-to-br from-blue-600 to-indigo-600 rounded-3xl p-5 text-white shadow-lg space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-extrabold uppercase tracking-wider mb-2">
+              Rappels natifs iPhone
+            </span>
+            <h2 class="text-xl font-black leading-tight">Synchroniser avec Calendrier Apple</h2>
+            <p class="text-xs text-blue-100 mt-1.5 leading-relaxed">
+              Ajoute tes créneaux dans l'app native <strong>Calendrier</strong> de ton iPhone avec <strong>2 rappels automatiques (24h avant et 1h avant)</strong>.
+            </p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <button onclick="exportICS('upcoming')" class="tap-scale w-full py-3.5 px-4 rounded-2xl bg-white text-blue-600 font-extrabold text-xs shadow-md flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Ajouter les colles à venir au Calendrier (.ics)</span>
+          </button>
+
+          <button onclick="exportICS('all')" class="tap-scale w-full py-3 px-4 rounded-2xl bg-white/15 hover:bg-white/20 text-white font-bold text-xs flex items-center justify-center gap-2">
+            <span>Ajouter toute l'année 2026–2027 (60 colles .ics)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- OPTION 3 : SAUVEGARDE / RESTAURATION JSON -->
+      <div class="bg-white dark:bg-ios-darkCard rounded-3xl p-5 shadow-2xs border border-black/5 dark:border-white/10 space-y-3">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
+            Sauvegarde & Transfert
+          </span>
+          <h3 class="text-base font-black">Sauvegarder mes cases & notes /20</h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+            Tes cases cochées, sujets et notes sur 20 sont enregistrés automatiquement sur ce téléphone. Exporte un fichier JSON pour en garder une copie de sécurité.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button onclick="exportProgressJSON()" class="tap-scale py-3 px-3 rounded-2xl bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-extrabold text-xs flex items-center justify-center gap-1.5">
+            <span>Exporter (.json)</span>
+          </button>
+          <label class="tap-scale cursor-pointer py-3 px-3 rounded-2xl bg-ios-bg dark:bg-ios-elevated text-gray-800 dark:text-gray-100 font-extrabold text-xs flex items-center justify-center gap-1.5">
+            <span>Importer (.json)</span>
+            <input type="file" accept=".json,application/json" onchange="importProgressJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==================== BARRE DE NAVIGATION BASSE (4 ONGLETS) ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 ios-blur bg-white/90 dark:bg-ios-darkCard/90 border-t border-black/10 dark:border-white/10 pb-[env(safe-area-inset-bottom)]">
+    <div class="max-w-[430px] mx-auto grid grid-cols-4 h-16">
+      <button onclick="switchTab('upcoming')" id="tab-upcoming" class="flex flex-col items-center justify-center gap-1 text-blue-600 dark:text-blue-400">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 11H8v-2h3V6h2v7z"/>
+        </svg>
+        <span class="text-[10px] font-extrabold">À venir</span>
+      </button>
+
+      <button onclick="switchTab('all')" id="tab-all" class="flex flex-col items-center justify-center gap-1 text-gray-400 dark:text-gray-500">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span class="text-[10px] font-bold">Toute l'année</span>
+      </button>
+
+      <button onclick="switchTab('grades')" id="tab-grades" class="flex flex-col items-center justify-center gap-1 text-gray-400 dark:text-gray-500">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        <span class="text-[10px] font-bold">Moyennes</span>
+      </button>
+
+      <button onclick="switchTab('ios')" id="tab-ios" class="flex flex-col items-center justify-center gap-1 text-gray-400 dark:text-gray-500">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <span class="text-[10px] font-bold">iPhone & Sync</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== BOTTOM SHEET : SAISIE NOTE /20 & SUJET ==================== -->
+  <div id="detailModal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/50 ios-blur p-0 sm:p-4">
+    <div class="bg-white dark:bg-ios-darkCard w-full max-w-[430px] rounded-t-3xl sm:rounded-3xl p-5 pb-8 sm:pb-5 shadow-2xl space-y-4">
+      <div class="w-10 h-1.5 bg-gray-300 dark:bg-gray-600 rounded-full mx-auto sm:hidden"></div>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== BOTTOM SHEET : CONFIRMATION RÉINITIALISATION ==================== -->
+  <div id="resetModal" onclick="if(event.target===this) closeResetModal()" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/50 ios-blur p-0 sm:p-4">
+    <div class="bg-white dark:bg-ios-darkCard w-full max-w-[430px] rounded-t-3xl sm:rounded-3xl p-5 pb-8 sm:pb-5 shadow-2xl space-y-4 text-center">
+      <div class="w-10 h-1.5 bg-gray-300 dark:bg-gray-600 rounded-full mx-auto sm:hidden"></div>
+      <h3 class="text-lg font-black">Réinitialiser les cases cochées ?</h3>
+      <p class="text-xs text-gray-500 dark:text-gray-400">
+        Tes notes /20 restent conservées. Choisis l'état des cases à cocher :
+      </p>
+      <div class="space-y-2 pt-1">
+        <button onclick="resetChecked('none')" class="tap-scale w-full py-3 rounded-2xl bg-rose-600 text-white font-extrabold text-xs">
+          Tout décocher (0 / 60)
+        </button>
+        <button onclick="resetChecked('default')" class="tap-scale w-full py-3 rounded-2xl bg-blue-600 text-white font-extrabold text-xs">
+          Cocher uniquement les passées avant le 16/12 (24 / 60)
+        </button>
+        <button onclick="closeResetModal()" class="tap-scale w-full py-3 rounded-2xl bg-ios-bg dark:bg-ios-elevated font-bold text-xs">
+          Annuler
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST FEEDBACK ==================== -->
+  <div id="toast" class="fixed top-20 inset-x-4 z-50 pointer-events-none flex justify-center opacity-0 transition-opacity duration-300">
+    <div id="toastText" class="bg-gray-900/95 dark:bg-white/95 text-white dark:text-gray-900 px-4 py-2.5 rounded-full text-xs font-extrabold shadow-lg text-center"></div>
+  </div>
+
+  <!-- ==================== LOGIQUE JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * 0. GÉNÉRATION D'ICÔNE PNG NATIF POUR ÉCRAN D'ACCUEIL iOS + SERVICE WORKER HORS-LIGNE
+     */
+    function generateIOSAppIcon() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const grad = ctx.createLinearGradient(0, 0, 180, 180);
+        grad.addColorStop(0, '#007AFF');
+        grad.addColorStop(1, '#5856D6');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 180, 180);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 32px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('EC1A', 90, 76);
+
+        ctx.fillStyle = '#FFD60A';
+        ctx.font = '900 50px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText('A1', 90, 134);
+
+        const pngUrl = canvas.toDataURL('image/png');
+        const link = document.getElementById('apple-touch-icon-link');
+        if (link && pngUrl) link.href = pngUrl;
+      } catch (e) {}
+    }
+
+    function registerInlineServiceWorker() {
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
+        const swCode = `
+          const CACHE_NAME = 'mes-colles-ec1a-a1-v1';
+          self.addEventListener('install', (event) => {
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.addAll([self.location.href]).catch(() => {}))
+            );
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', (event) => {
+            if (event.request.method !== 'GET') return;
+            event.respondWith(
+              caches.match(event.request).then((cached) => {
+                const fetchPromise = fetch(event.request).then((networkResponse) => {
+                  if (networkResponse && networkResponse.status === 200) {
+                    const clone = networkResponse.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                  }
+                  return networkResponse;
+                }).catch(() => cached);
+                return cached || fetchPromise;
+              })
+            );
+          });
+        `;
+        try {
+          const blob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(blob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        } catch (e) {}
+      }
+    }
+
+    function updateNetworkBadge() {
+      const badge = document.getElementById('offlineBadge');
+      if (!badge) return;
+      if (navigator.onLine === false) {
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    /**
+     * 1. DONNÉES EXACTES DU COLLOSCOPE 2026-2027 (GROUPE A1 • ESH • ESPAGNOL)
+     */
+    const SCHEDULE_WEEKS = [
+      { code: 'Semaine 1',      monday: '2026-09-14', cycle: 1, parity: 'SP' },
+      { code: 'Semaine 2',      monday: '2026-09-21', cycle: 2, parity: 'SI' },
+      { code: 'Semaine 3',      monday: '2026-09-28', cycle: 3, parity: 'SP' },
+      { code: 'Semaine 4',      monday: '2026-10-05', cycle: 4, parity: 'SI' },
+      { code: 'Semaine 42',     monday: '2026-10-12', cycle: 1, parity: 'SP' },
+      { code: 'Semaine 45',     monday: '2026-11-02', cycle: 2, parity: 'SI' },
+      { code: 'Semaine 46',     monday: '2026-11-09', cycle: 3, parity: 'SP', holidayWarning: '11/11 férié (créneau à reporter avec le colleur)' },
+      { code: 'Semaine 47',     monday: '2026-11-16', cycle: 4, parity: 'SI' },
+      { code: 'Semaine 48',     monday: '2026-11-23', cycle: 1, parity: 'SP' },
+      { code: 'Semaine 49',     monday: '2026-11-30', cycle: 2, parity: 'SI' },
+      { code: 'Semaine 50',     monday: '2026-12-07', cycle: 3, parity: 'SP' },
+      { code: 'Semaine 51',     monday: '2026-12-14', cycle: 4, parity: 'SI' },
+      { code: 'Semaine 1-2027', monday: '2027-01-04', cycle: 1, parity: 'SP' },
+      { code: 'Semaine 2-2027', monday: '2027-01-11', cycle: 2, parity: 'SI' },
+      { code: 'Semaine 4-2027', monday: '2027-01-25', cycle: 3, parity: 'SP' },
+      { code: 'Semaine 5-2027', monday: '2027-02-01', cycle: 4, parity: 'SI' },
+      { code: 'Semaine 6-2027', monday: '2027-02-08', cycle: 1, parity: 'SP' },
+      { code: 'Semaine 9-2027', monday: '2027-03-01', cycle: 2, parity: 'SI' },
+      { code: 'Semaine 10-2027',monday: '2027-03-08', cycle: 3, parity: 'SP' },
+      { code: 'Semaine 11-2027',monday: '2027-03-15', cycle: 4, parity: 'SI' },
+      { code: 'Semaine 12-2027',monday: '2027-03-22', cycle: 1, parity: 'SP' },
+      { code: 'Semaine 13-2027',monday: '2027-03-29', cycle: 2, parity: 'SI' },
+      { code: 'Semaine 14-2027',monday: '2027-04-05', cycle: 3, parity: 'SP' },
+      { code: 'Semaine 17-2027',monday: '2027-04-26', cycle: 4, parity: 'SI' },
+      { code: 'Semaine 18-2027',monday: '2027-05-03', cycle: 1, parity: 'SP' },
+      { code: 'Semaine 20-2027',monday: '2027-05-17', cycle: 2, parity: 'SI' },
+      { code: 'Semaine 21-2027',monday: '2027-05-24', cycle: 3, parity: 'SP' },
+      { code: 'Semaine 22-2027',monday: '2027-05-31', cycle: 4, parity: 'SI' },
+      { code: 'Semaine 24-2027',monday: '2027-06-14', cycle: 1, parity: 'SP' },
+      { code: 'Semaine 25-2027',monday: '2027-06-21', cycle: 2, parity: 'SI' }
+    ];
+
+    const CYCLES_TEMPLATE = {
+      1: [
+        { dayOffset: 2, subject: 'Maths',    start: '14:00', end: '15:00', prof: 'M. Laadnani',    room: 'B201' },
+        { dayOffset: 3, subject: 'Anglais',  start: '16:00', end: '17:20', prof: 'Mme Gray-Jugie', room: 'B210' }
+      ],
+      2: [
+        { dayOffset: 2, subject: 'ESH',      start: '16:00', end: '17:20', prof: 'M. Azan',        room: 'H105' },
+        { dayOffset: 3, subject: 'Espagnol', start: '17:00', end: '18:20', prof: 'Mme Brion',      room: 'B212' }
+      ],
+      3: [
+        { dayOffset: 2, subject: 'Philo',    start: '15:00', end: '16:00', prof: 'M. Sarry',       room: 'B109' },
+        { dayOffset: 2, subject: 'Maths',    start: '19:00', end: '20:00', prof: 'M. Marzi',       room: 'H104' }
+      ],
+      4: [
+        { dayOffset: 3, subject: 'Français', start: '12:00', end: '13:00', prof: 'M. Lacoste',     room: 'B108' },
+        { dayOffset: 3, subject: 'ESH',      start: '17:00', end: '18:20', prof: 'M. Azan',        room: 'H104' }
+      ]
+    };
+
+    const SUBJECTS_LIST = ['Maths', 'ESH', 'Français', 'Philo', 'Anglais', 'Espagnol'];
+
+    const SUBJECT_META = {
+      'Maths':    { badge: 'bg-blue-500/15 text-blue-600 dark:text-blue-400',       border: 'border-l-blue-500',    bar: 'bg-blue-500',    emoji: '📐' },
+      'ESH':      { badge: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400', border: 'border-l-indigo-500',  bar: 'bg-indigo-500',  emoji: '📈' },
+      'Anglais':  { badge: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400', border: 'border-l-emerald-500', bar: 'bg-emerald-500', emoji: '🇬🇧' },
+      'Espagnol': { badge: 'bg-amber-500/15 text-amber-600 dark:text-amber-400',    border: 'border-l-amber-500',   bar: 'bg-amber-500',   emoji: '🇪🇸' },
+      'Philo':    { badge: 'bg-purple-500/15 text-purple-600 dark:text-purple-400', border: 'border-l-purple-500',  bar: 'bg-purple-500',  emoji: '🏛️' },
+      'Français': { badge: 'bg-rose-500/15 text-rose-600 dark:text-rose-400',       border: 'border-l-rose-500',    bar: 'bg-rose-500',    emoji: '📚' }
+    };
+
+    function getReferenceNow() {
+      const realNow = new Date();
+      if (realNow.getFullYear() >= 2026 && realNow.getMonth() >= 8) {
+        return realNow;
+      }
+      return new Date('2026-12-16T13:10:00');
+    }
+
+    function addDaysISO(isoDate, days) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + days);
+      const pad = n => String(n).padStart(2, '0');
+      return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+    }
+
+    const ALL_COLLES = [];
+    SCHEDULE_WEEKS.forEach((w, wIdx) => {
+      const slots = CYCLES_TEMPLATE[w.cycle];
+      slots.forEach((slot, sIdx) => {
+        const dateStr = addDaysISO(w.monday, slot.dayOffset);
+        ALL_COLLES.push({
+          id: `w${wIdx}_s${sIdx}`,
+          weekIndex: wIdx,
+          weekCode: w.code,
+          weekMonday: w.monday,
+          weekSunday: addDaysISO(w.monday, 6),
+          cycle: w.cycle,
+          parity: w.parity,
+          holidayWarning: w.holidayWarning || null,
+          subject: slot.subject,
+          prof: slot.prof,
+          room: slot.room,
+          date: dateStr,
+          start: slot.start,
+          end: slot.end,
+          startDateTime: new Date(`${dateStr}T${slot.start}:00`),
+          endDateTime: new Date(`${dateStr}T${slot.end}:00`)
+        });
+      });
+    });
+
+    ALL_COLLES.sort((a, b) => a.startDateTime - b.startDateTime);
+
+    /**
+     * 2. PERSISTANCE LOCALSTORAGE (AVEC REPLI MÉMOIRE SÉCURISÉ)
+     */
+    const STORAGE_KEY_CHECKED = 'ec1a_a1_checked_v3';
+    const STORAGE_KEY_DETAILS = 'ec1a_a1_details_v3';
+    let storageAvailable = true;
+
+    function safeGetItem(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        storageAvailable = false;
+        return null;
+      }
+    }
+
+    function safeSetItem(key, val) {
+      try {
+        window.localStorage.setItem(key, val);
+      } catch (e) {
+        storageAvailable = false;
+      }
+    }
+
+    function loadInitialChecked() {
+      const saved = safeGetItem(STORAGE_KEY_CHECKED);
+      if (saved) {
+        try { return JSON.parse(saved); } catch (e) {}
+      }
+      const now = getReferenceNow();
+      const initial = {};
+      ALL_COLLES.forEach(c => {
+        if (c.endDateTime < now) initial[c.id] = true;
+      });
+      safeSetItem(STORAGE_KEY_CHECKED, JSON.stringify(initial));
+      return initial;
+    }
+
+    function loadInitialDetails() {
+      const saved = safeGetItem(STORAGE_KEY_DETAILS);
+      if (saved) {
+        try { return JSON.parse(saved); } catch (e) {}
+      }
+      return {};
+    }
+
+    let state = {
+      tab: 'upcoming',
+      subjectFilter: 'Toutes',
+      gradeFilter: 'all',
+      searchQuery: '',
+      checked: loadInitialChecked(),
+      details: loadInitialDetails(),
+      lastPoppedId: null
+    };
+
+    function persistState() {
+      safeSetItem(STORAGE_KEY_CHECKED, JSON.stringify(state.checked));
+      safeSetItem(STORAGE_KEY_DETAILS, JSON.stringify(state.details));
+    }
+
+    /**
+     * 3. CALCULS DES NOTES & MOYENNES SUR 20
+     */
+    function parseGradeValue(raw) {
+      if (raw === null || raw === undefined || raw === '') return null;
+      const cleaned = String(raw).trim().replace(',', '.');
+      const num = parseFloat(cleaned);
+      if (isNaN(num) || num < 0 || num > 20) return null;
+      return Math.round(num * 100) / 100;
+    }
+
+    function formatGrade(num) {
+      if (num === null || num === undefined || isNaN(num)) return '--';
+      return Number.isInteger(num) ? String(num) : num.toFixed(2).replace(/\.?0+$/, '').replace('.', ',');
+    }
+
+    function getGradeColorClasses(num) {
+      if (num === null || num === undefined || isNaN(num)) {
+        return {
+          pill: 'bg-gray-200/80 dark:bg-white/10 text-gray-600 dark:text-gray-300',
+          text: 'text-gray-500 dark:text-gray-400',
+          dot: 'bg-gray-300'
+        };
+      }
+      if (num >= 14) {
+        return {
+          pill: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25',
+          text: 'text-emerald-600 dark:text-emerald-400',
+          dot: 'bg-emerald-500'
+        };
+      }
+      if (num >= 10) {
+        return {
+          pill: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/25',
+          text: 'text-blue-600 dark:text-blue-400',
+          dot: 'bg-blue-500'
+        };
+      }
+      return {
+        pill: 'bg-orange-500/15 text-orange-700 dark:text-orange-300 border border-orange-500/25',
+        text: 'text-orange-600 dark:text-orange-400',
+        dot: 'bg-orange-500'
+      };
+    }
+
+    function computeGradesStats() {
+      const gradedItems = [];
+      const bySubject = {};
+      SUBJECTS_LIST.forEach(s => {
+        bySubject[s] = { items: [], sum: 0, count: 0, avg: null };
+      });
+
+      ALL_COLLES.forEach(c => {
+        const det = state.details[c.id];
+        const g = det ? parseGradeValue(det.grade) : null;
+        if (g !== null) {
+          const entry = { colle: c, grade: g, topic: det.topic || '' };
+          gradedItems.push(entry);
+          bySubject[c.subject].items.push(entry);
+          bySubject[c.subject].sum += g;
+          bySubject[c.subject].count += 1;
+        }
+      });
+
+      SUBJECTS_LIST.forEach(s => {
+        if (bySubject[s].count > 0) {
+          bySubject[s].avg = bySubject[s].sum / bySubject[s].count;
+        }
+      });
+
+      const totalSum = gradedItems.reduce((acc, item) => acc + item.grade, 0);
+      const globalAvg = gradedItems.length > 0 ? totalSum / gradedItems.length : null;
+      const bestGrade = gradedItems.length > 0 ? Math.max(...gradedItems.map(i => i.grade)) : null;
+      const lastEntry = gradedItems.length > 0 ? gradedItems[gradedItems.length - 1] : null;
+
+      return { gradedItems, bySubject, globalAvg, bestGrade, lastEntry };
+    }
+
+    /**
+     * 4. UTILITAIRES DE FORMATAGE DE DATES
+     */
+    function formatFullDate(dateStr) {
+      const d = new Date(`${dateStr}T12:00:00`);
+      const txt = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+      return txt.charAt(0).toUpperCase() + txt.slice(1);
+    }
+
+    function formatShortDate(dateStr) {
+      const d = new Date(`${dateStr}T12:00:00`);
+      const txt = d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+      return txt.charAt(0).toUpperCase() + txt.slice(1);
+    }
+
+    function formatHour(t) {
+      return t.replace(':', 'h');
+    }
+
+    function getCountdownBadge(targetDate, now) {
+      const diff = targetDate - now;
+      if (diff <= 0) return 'En cours';
+      const totalMins = Math.floor(diff / 60000);
+      const totalHours = Math.floor(totalMins / 60);
+      const days = Math.floor(totalHours / 24);
+      const hours = totalHours % 24;
+      const mins = totalMins % 60;
+
+      const pad = n => String(n).padStart(2, '0');
+      const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      const tomorrowDt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const tomorrowStr = `${tomorrowDt.getFullYear()}-${pad(tomorrowDt.getMonth() + 1)}-${pad(tomorrowDt.getDate())}`;
+      const targetStr = `${targetDate.getFullYear()}-${pad(targetDate.getMonth() + 1)}-${pad(targetDate.getDate())}`;
+
+      if (targetStr === todayStr) return `Aujourd'hui • dans ${hours}h ${mins}m`;
+      if (targetStr === tomorrowStr) return `Demain • dans ${totalHours}h ${mins}m`;
+      if (days > 0) return `Dans ${days}j ${hours}h`;
+      return `Dans ${hours}h ${mins}m`;
+    }
+
+    function getWeekStatus(weekMonday, weekSunday, now) {
+      const pad = n => String(n).padStart(2, '0');
+      const todayISO = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      if (todayISO >= weekMonday && todayISO <= weekSunday) return 'current';
+      if (todayISO > weekSunday) return 'past';
+      return 'upcoming';
+    }
+
+    /**
+     * 5. RENDU GLOBAL & COMPOSANTS
+     */
+    function renderAll() {
+      const stats = computeGradesStats();
+      renderHeader(stats);
+      renderGlobalSubjectBar();
+      renderUpcomingTab();
+      renderAllTab();
+      renderGradesTab(stats);
+      renderStorageStatus();
+    }
+
+    function renderStorageStatus() {
+      const banner = document.getElementById('storageStatusBanner');
+      if (!banner) return;
+      const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+      const isHttps = window.location.protocol === 'https:';
+
+      let badgeHtml = '';
+      let msgHtml = '';
+
+      if (isStandalone && isHttps) {
+        badgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold uppercase">App installée • Sauvegarde active</span>`;
+        msgHtml = `Ton application tourne en mode plein écran sur ton écran d'accueil iPhone. Tes cases cochées et notes sont mémorisées localement.`;
+      } else if (isHttps) {
+        badgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-300 text-[10px] font-extrabold uppercase">Prête pour l'écran d'accueil</span>`;
+        msgHtml = `Tu es sur une adresse sécurisée. Appuie sur <strong>Partager</strong> puis <strong>Sur l'écran d'accueil</strong> dans Safari pour créer l'icône.`;
+      } else {
+        badgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 text-[10px] font-extrabold uppercase">Mode fichier local</span>`;
+        msgHtml = `Sur iPhone, un fichier ouvert en local peut parfois réinitialiser ses données. Glisse-le sur <strong>app.netlify.com/drop</strong> pour obtenir une icône durable.`;
+      }
+
+      banner.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          ${badgeHtml}
+          <span class="text-[11px] font-bold text-gray-400">v2.0 iOS</span>
+        </div>
+        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">${msgHtml}</p>
+      `;
+    }
+
+    function renderHeader(stats) {
+      const total = ALL_COLLES.length;
+      const doneCount = ALL_COLLES.filter(c => !!state.checked[c.id]).length;
+      const pct = Math.round((doneCount / total) * 100);
+
+      document.getElementById('progressLabel').textContent = `${doneCount} / ${total} validées (${pct}%)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      const gradedCount = stats.gradedItems.length;
+      document.getElementById('gradedCountHeader').textContent = `${gradedCount} note${gradedCount > 1 ? 's' : ''} /20`;
+
+      const avgColors = getGradeColorClasses(stats.globalAvg);
+      const avgValEl = document.getElementById('headerAvgValue');
+      const avgDotEl = document.getElementById('headerAvgDot');
+
+      avgValEl.textContent = stats.globalAvg !== null ? `${formatGrade(stats.globalAvg)} / 20` : '-- / 20';
+      avgValEl.className = `text-sm font-black ${stats.globalAvg !== null ? avgColors.text : 'text-gray-800 dark:text-white'}`;
+      avgDotEl.className = `w-2.5 h-2.5 rounded-full ${avgColors.dot}`;
+    }
+
+    function renderGlobalSubjectBar() {
+      const bar = document.getElementById('globalSubjectBar');
+      if (state.tab === 'ios' || state.tab === 'grades') {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+
+      const subjects = ['Toutes', ...SUBJECTS_LIST];
+      bar.innerHTML = subjects.map(sub => {
+        const active = state.subjectFilter === sub;
+        const meta = SUBJECT_META[sub];
+        return `
+          <button onclick="setSubjectFilter('${sub}')" class="tap-scale shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1 ${
+            active
+              ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900 shadow-2xs'
+              : 'bg-white/80 dark:bg-ios-darkCard text-gray-600 dark:text-gray-300 border border-black/5 dark:border-white/10'
+          }">
+            ${meta ? `<span>${meta.emoji}</span>` : ''}
+            <span>${sub}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderColleCard(c) {
+      const meta = SUBJECT_META[c.subject];
+      const isChecked = !!state.checked[c.id];
+      const det = state.details[c.id] || {};
+      const gradeNum = parseGradeValue(det.grade);
+      const hasGrade = gradeNum !== null;
+      const gradeColors = getGradeColorClasses(gradeNum);
+      const hasTopic = det.topic && det.topic.trim().length > 0;
+      const popClass = state.lastPoppedId === c.id ? 'check-pop' : '';
+
+      return `
+        <div class="rounded-2xl p-3 bg-ios-bg/85 dark:bg-black/40 border-l-4 ${meta.border} transition-all ${
+          isChecked && !hasGrade ? 'opacity-75' : ''
+        }">
+          <div class="flex items-center gap-3">
+            <!-- GROSSE CASE À COCHER TACTILE (44x44px) -->
+            <button onclick="toggleColleChecked('${c.id}', event)" aria-label="Valider la colle de ${c.subject}" class="tap-scale shrink-0 w-11 h-11 rounded-2xl flex items-center justify-center border-2 transition-all ${popClass} ${
+              isChecked
+                ? 'bg-emerald-500 border-emerald-500 text-white shadow-xs'
+                : 'bg-white dark:bg-ios-darkCard border-gray-300 dark:border-white/25 text-transparent hover:border-blue-500'
+            }">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+
+            <!-- INFOS DE LA COLLE -->
+            <div onclick="openDetailModal('${c.id}')" class="cursor-pointer min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-sm font-black ${isChecked ? 'line-through text-gray-400 dark:text-gray-500' : 'text-gray-900 dark:text-white'}">
+                  ${meta.emoji} ${c.subject}
+                </span>
+                <span class="text-[11px] font-bold text-gray-500 dark:text-gray-400">
+                  • ${formatShortDate(c.date)}
+                </span>
+              </div>
+
+              <p class="text-xs font-extrabold text-gray-800 dark:text-gray-200 mt-0.5">
+                ${formatHour(c.start)} – ${formatHour(c.end)}
+                <span class="font-medium text-gray-500 dark:text-gray-400"> • ${c.prof}</span>
+              </p>
+
+              ${hasTopic ? `
+                <p class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 truncate mt-1">
+                  📝 ${det.topic}
+                </p>
+              ` : ''}
+            </div>
+
+            <!-- SALLE + BADGE NOTE /20 TACTILE -->
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+              <span class="px-2.5 py-0.5 rounded-lg bg-white dark:bg-ios-darkCard font-mono text-[11px] font-black shadow-2xs border border-black/5 dark:border-white/10">
+                ${c.room}
+              </span>
+              <button onclick="openDetailModal('${c.id}')" class="tap-scale px-2.5 py-1.5 rounded-xl text-xs font-black flex items-center gap-1 ${gradeColors.pill}">
+                <span>${hasGrade ? `${formatGrade(gradeNum)}/20` : '+ Note /20'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderUpcomingTab() {
+      const now = getReferenceNow();
+      const upcomingAll = ALL_COLLES.filter(c => c.endDateTime >= now);
+      const upcomingFiltered = upcomingAll.filter(c => state.subjectFilter === 'Toutes' || c.subject === state.subjectFilter);
+
+      const nextUnchecked = upcomingFiltered.find(c => !state.checked[c.id]) || upcomingFiltered[0];
+      const hero = document.getElementById('heroNextColle');
+
+      if (nextUnchecked) {
+        const meta = SUBJECT_META[nextUnchecked.subject];
+        const isChecked = !!state.checked[nextUnchecked.id];
+        const det = state.details[nextUnchecked.id] || {};
+        const gradeNum = parseGradeValue(det.grade);
+
+        hero.innerHTML = `
+          <div class="bg-white dark:bg-ios-darkCard rounded-3xl p-5 shadow-sm border border-blue-500/20 dark:border-blue-400/20 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-blue-600 text-white shadow-xs">
+                ⏱️ ${getCountdownBadge(nextUnchecked.startDateTime, now)}
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-ios-bg dark:bg-white/10 text-[11px] font-extrabold text-gray-600 dark:text-gray-300">
+                ${nextUnchecked.weekCode} • ${nextUnchecked.parity}
+              </span>
+            </div>
+
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl">${meta.emoji}</span>
+                  <h2 class="text-2xl font-black tracking-tight">${nextUnchecked.subject}</h2>
+                </div>
+                <p class="text-sm font-extrabold text-gray-800 dark:text-gray-100 mt-1">
+                  ${formatFullDate(nextUnchecked.date)}
+                </p>
+                <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 mt-0.5">
+                  <span class="text-gray-900 dark:text-white font-extrabold">${formatHour(nextUnchecked.start)} – ${formatHour(nextUnchecked.end)}</span> • ${nextUnchecked.prof}
+                </p>
+              </div>
+
+              <div class="text-right shrink-0">
+                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-gray-400">Salle</span>
+                <span class="inline-block mt-0.5 px-3.5 py-1.5 rounded-2xl bg-ios-bg dark:bg-ios-elevated font-mono text-lg font-black">
+                  ${nextUnchecked.room}
+                </span>
+              </div>
+            </div>
+
+            ${det.topic ? `
+              <div class="px-3 py-2 rounded-xl bg-blue-500/10 text-blue-800 dark:text-blue-200 text-xs font-semibold">
+                📝 ${det.topic}
+              </div>
+            ` : ''}
+
+            <div class="pt-3 border-t border-gray-100 dark:border-white/10 flex items-center gap-2">
+              <button onclick="toggleColleChecked('${nextUnchecked.id}', event)" class="tap-scale flex-1 py-3 px-4 rounded-2xl font-extrabold text-xs flex items-center justify-center gap-2 shadow-xs ${
+                isChecked
+                  ? 'bg-emerald-500 text-white'
+                  : 'bg-gray-900 dark:bg-white text-white dark:text-gray-900'
+              }">
+                <span>${isChecked ? '✓ Validée' : '✓ Cocher faite'}</span>
+              </button>
+
+              <button onclick="openDetailModal('${nextUnchecked.id}')" class="tap-scale py-3 px-3.5 rounded-2xl bg-blue-600/15 text-blue-600 dark:text-blue-400 font-extrabold text-xs">
+                ${gradeNum !== null ? `${formatGrade(gradeNum)}/20` : '+ Note /20'}
+              </button>
+
+              <button onclick="exportSingleICS('${nextUnchecked.id}')" class="tap-scale py-3 px-3 rounded-2xl bg-ios-bg dark:bg-white/10 text-gray-700 dark:text-gray-200 font-extrabold text-xs">
+                .ics
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        hero.innerHTML = `
+          <div class="bg-white dark:bg-ios-darkCard rounded-3xl p-6 text-center shadow-2xs">
+            <span class="text-3xl">🎉</span>
+            <h2 class="text-base font-black mt-2">Aucune colle restante pour ce filtre !</h2>
+          </div>
+        `;
+      }
+
+      document.getElementById('upcomingCounter').textContent = `${upcomingFiltered.length} colle${upcomingFiltered.length > 1 ? 's' : ''}`;
+
+      const weeksMap = new Map();
+      upcomingFiltered.forEach(c => {
+        if (!weeksMap.has(c.weekCode)) {
+          weeksMap.set(c.weekCode, {
+            code: c.weekCode,
+            parity: c.parity,
+            status: getWeekStatus(c.weekMonday, c.weekSunday, now),
+            items: []
+          });
+        }
+        weeksMap.get(c.weekCode).items.push(c);
+      });
+
+      const container = document.getElementById('upcomingWeeksContainer');
+      container.innerHTML = Array.from(weeksMap.values()).map(group => {
+        const isCurrent = group.status === 'current';
+        return `
+          <div class="bg-white dark:bg-ios-darkCard rounded-3xl p-4 shadow-2xs border ${
+            isCurrent ? 'border-blue-500/40 ring-2 ring-blue-500/15' : 'border-black/5 dark:border-white/10'
+          } space-y-3">
+            <div class="flex items-center justify-between pb-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-black">${group.code}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${
+                  group.parity === 'SP'
+                    ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400'
+                    : 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400'
+                }">
+                  ${group.parity}
+                </span>
+                ${isCurrent ? `
+                  <span class="px-2 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-extrabold">
+                    Cette semaine
+                  </span>
+                ` : ''}
+              </div>
+              <span class="text-[11px] font-semibold text-gray-400">${group.items.length} colle${group.items.length > 1 ? 's' : ''}</span>
+            </div>
+
+            <div class="space-y-2.5">
+              ${group.items.map(c => renderColleCard(c)).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAllTab() {
+      const now = getReferenceNow();
+      const q = state.searchQuery.toLowerCase().trim();
+
+      const filtered = ALL_COLLES.filter(c => {
+        if (state.subjectFilter !== 'Toutes' && c.subject !== state.subjectFilter) return false;
+
+        const det = state.details[c.id] || {};
+        const hasGrade = parseGradeValue(det.grade) !== null;
+        if (state.gradeFilter === 'graded' && !hasGrade) return false;
+        if (state.gradeFilter === 'ungraded' && hasGrade) return false;
+
+        if (q) {
+          const haystack = `${c.subject} ${c.prof} ${c.room} ${c.weekCode} ${c.parity} ${formatFullDate(c.date)} ${det.topic || ''} ${det.grade || ''}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('allFilteredLabel').textContent = `${filtered.length} colle${filtered.length > 1 ? 's' : ''} affichée${filtered.length > 1 ? 's' : ''}`;
+
+      const weeksMap = new Map();
+      filtered.forEach(c => {
+        if (!weeksMap.has(c.weekCode)) {
+          weeksMap.set(c.weekCode, {
+            code: c.weekCode,
+            parity: c.parity,
+            status: getWeekStatus(c.weekMonday, c.weekSunday, now),
+            holidayWarning: c.holidayWarning,
+            items: []
+          });
+        }
+        weeksMap.get(c.weekCode).items.push(c);
+      });
+
+      const container = document.getElementById('allWeeksContainer');
+      if (weeksMap.size === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-ios-darkCard rounded-2xl p-6 text-center text-xs font-semibold text-gray-500">
+            Aucune colle ne correspond à ces filtres.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = Array.from(weeksMap.values()).map(group => {
+        let statusBadge = '';
+        if (group.status === 'current') {
+          statusBadge = `<span class="px-2 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-extrabold">Cette semaine</span>`;
+        } else if (group.status === 'past') {
+          statusBadge = `<span class="px-2 py-0.5 rounded-full bg-gray-200 dark:bg-white/10 text-gray-600 dark:text-gray-400 text-[10px] font-bold">Passée</span>`;
+        } else {
+          statusBadge = `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold">À venir</span>`;
+        }
+
+        return `
+          <div class="bg-white dark:bg-ios-darkCard rounded-3xl p-4 shadow-2xs border ${
+            group.status === 'current' ? 'border-blue-500/40 ring-2 ring-blue-500/15' : 'border-black/5 dark:border-white/10'
+          } space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-black">${group.code}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${
+                  group.parity === 'SP'
+                    ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400'
+                    : 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400'
+                }">
+                  ${group.parity}
+                </span>
+                ${statusBadge}
+              </div>
+            </div>
+
+            ${group.holidayWarning ? `
+              <div class="px-3 py-2 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-200 text-[11px] font-bold">
+                ⚠️ ${group.holidayWarning}
+              </div>
+            ` : ''}
+
+            <div class="space-y-2.5">
+              ${group.items.map(c => renderColleCard(c)).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 6. RENDU DE L'ONGLET MOYENNES & NOTES /20
+     */
+    function renderGradesTab(stats) {
+      const { gradedItems, bySubject, globalAvg, bestGrade, lastEntry } = stats;
+      const globalColors = getGradeColorClasses(globalAvg);
+
+      document.getElementById('gradesOverviewCard').innerHTML = `
+        <div class="bg-white dark:bg-ios-darkCard rounded-3xl p-5 shadow-2xs border border-black/5 dark:border-white/10 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400">Moyenne Générale</span>
+              <div class="flex items-baseline gap-1.5 mt-0.5">
+                <span class="text-4xl font-black tracking-tight ${globalAvg !== null ? globalColors.text : 'text-gray-900 dark:text-white'}">
+                  ${globalAvg !== null ? formatGrade(globalAvg) : '--'}
+                </span>
+                <span class="text-base font-extrabold text-gray-400">/ 20</span>
+              </div>
+            </div>
+
+            <div class="text-right">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold ${globalColors.pill}">
+                ${gradedItems.length} / 60 notées
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-gray-100 dark:border-white/10">
+            <div class="bg-ios-bg dark:bg-black/40 rounded-2xl p-3">
+              <span class="block text-[10px] font-extrabold uppercase text-gray-400">Meilleure note</span>
+              <span class="text-base font-black text-emerald-600 dark:text-emerald-400 mt-0.5 block">
+                ${bestGrade !== null ? `${formatGrade(bestGrade)} / 20` : '-- / 20'}
+              </span>
+            </div>
+            <div class="bg-ios-bg dark:bg-black/40 rounded-2xl p-3">
+              <span class="block text-[10px] font-extrabold uppercase text-gray-400">Dernière note</span>
+              <span class="text-base font-black mt-0.5 block truncate">
+                ${lastEntry ? `${formatGrade(lastEntry.grade)}/20 (${lastEntry.colle.subject})` : '-- / 20'}
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('subjectAveragesContainer').innerHTML = SUBJECTS_LIST.map(sub => {
+        const meta = SUBJECT_META[sub];
+        const data = bySubject[sub];
+        const avgColors = getGradeColorClasses(data.avg);
+        const pctBar = data.avg !== null ? Math.min(100, Math.max(0, (data.avg / 20) * 100)) : 0;
+
+        return `
+          <div class="bg-white dark:bg-ios-darkCard rounded-2xl p-4 shadow-2xs border border-black/5 dark:border-white/10 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">${meta.emoji}</span>
+                <div>
+                  <h3 class="text-sm font-black">${sub}</h3>
+                  <span class="text-[11px] font-semibold text-gray-400">
+                    ${data.count} note${data.count > 1 ? 's' : ''} enregistrée${data.count > 1 ? 's' : ''}
+                  </span>
+                </div>
+              </div>
+
+              <span class="px-3 py-1 rounded-xl text-sm font-black ${avgColors.pill}">
+                ${data.avg !== null ? `${formatGrade(data.avg)} / 20` : '-- / 20'}
+              </span>
+            </div>
+
+            <div class="w-full h-2 rounded-full bg-gray-100 dark:bg-white/10 overflow-hidden">
+              <div class="h-full rounded-full ${meta.bar} transition-all duration-300" style="width: ${pctBar}%;"></div>
+            </div>
+
+            ${data.items.length > 0 ? `
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${data.items.map(entry => {
+                  const cCol = getGradeColorClasses(entry.grade);
+                  return `
+                    <button onclick="openDetailModal('${entry.colle.id}')" class="tap-scale px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${cCol.pill}">
+                      ${formatGrade(entry.grade)} <span class="font-normal opacity-75">(${formatShortDate(entry.colle.date)})</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : `
+              <p class="text-[11px] text-gray-400 italic">Appuie sur « + Note /20 » sur une colle pour ajouter ta note.</p>
+            `}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('gradedHistoryCount').textContent = `${gradedItems.length} note${gradedItems.length > 1 ? 's' : ''}`;
+      const historyContainer = document.getElementById('gradedHistoryContainer');
+
+      if (gradedItems.length === 0) {
+        historyContainer.innerHTML = `
+          <div class="bg-white dark:bg-ios-darkCard rounded-2xl p-6 text-center space-y-2 border border-black/5 dark:border-white/10">
+            <span class="text-2xl">📝</span>
+            <p class="text-xs font-extrabold">Aucune note enregistrée pour le moment</p>
+            <p class="text-[11px] text-gray-500 dark:text-gray-400">
+              Touche le bouton <strong>+ Note /20</strong> sur n'importe quelle colle dans <em>À venir</em> ou <em>Toute l'année</em> pour calculer tes moyennes automatiquement.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      historyContainer.innerHTML = gradedItems.slice().reverse().map(entry => {
+        const c = entry.colle;
+        const meta = SUBJECT_META[c.subject];
+        const cCol = getGradeColorClasses(entry.grade);
+        return `
+          <div onclick="openDetailModal('${c.id}')" class="tap-scale cursor-pointer bg-white dark:bg-ios-darkCard rounded-2xl p-3.5 shadow-2xs border border-black/5 dark:border-white/10 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm font-black">${meta.emoji} ${c.subject}</span>
+                <span class="text-[11px] font-bold text-gray-400">• ${formatShortDate(c.date)}</span>
+              </div>
+              <p class="text-[11px] text-gray-500 dark:text-gray-400 truncate mt-0.5">
+                ${entry.topic ? `📝 ${entry.topic}` : `${c.prof} • Salle ${c.room}`}
+              </p>
+            </div>
+            <span class="shrink-0 px-3 py-1.5 rounded-xl text-sm font-black ${cCol.pill}">
+              ${formatGrade(entry.grade)} / 20
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 7. INTERACTIONS CASES À COCHER, FILTRES & MODALE NOTE /20
+     */
+    function toggleColleChecked(id, event) {
+      if (event) event.stopPropagation();
+      state.checked[id] = !state.checked[id];
+      state.lastPoppedId = id;
+      persistState();
+      renderAll();
+
+      const c = ALL_COLLES.find(item => item.id === id);
+      if (c) {
+        showToast(state.checked[id] ? `✓ ${c.subject} (${formatShortDate(c.date)}) validée` : `Colle de ${c.subject} décochée`);
+      }
+      setTimeout(() => { state.lastPoppedId = null; }, 300);
+    }
+
+    function checkAllPast() {
+      const now = getReferenceNow();
+      ALL_COLLES.forEach(c => {
+        if (c.endDateTime < now) state.checked[c.id] = true;
+      });
+      persistState();
+      renderAll();
+      showToast('✓ Toutes les colles passées ont été cochées');
+    }
+
+    function askResetAll() {
+      const m = document.getElementById('resetModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('resetModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function resetChecked(mode) {
+      const now = getReferenceNow();
+      const nextChecked = {};
+      if (mode === 'default') {
+        ALL_COLLES.forEach(c => {
+          if (c.endDateTime < now) nextChecked[c.id] = true;
+        });
+      }
+      state.checked = nextChecked;
+      persistState();
+      closeResetModal();
+      renderAll();
+      showToast(mode === 'default' ? 'Réinitialisé (passées cochées)' : 'Toutes les cases ont été décochées');
+    }
+
+    function setSubjectFilter(sub) {
+      state.subjectFilter = sub;
+      renderAll();
+    }
+
+    function setGradeFilter(filter) {
+      state.gradeFilter = filter;
+      ['all', 'graded', 'ungraded'].forEach(f => {
+        const btn = document.getElementById(`gf-${f}`);
+        if (f === filter) {
+          btn.className = 'tap-scale py-1.5 rounded-lg text-[11px] font-extrabold bg-white dark:bg-ios-elevated text-gray-900 dark:text-white shadow-2xs';
+        } else {
+          btn.className = 'tap-scale py-1.5 rounded-lg text-[11px] font-bold text-gray-500 dark:text-gray-400';
+        }
+      });
+      renderAllTab();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      renderAllTab();
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      ['upcoming', 'all', 'grades', 'ios'].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          view.classList.remove('hidden');
+          btn.classList.remove('text-gray-400', 'dark:text-gray-500');
+          btn.classList.add('text-blue-600', 'dark:text-blue-400');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.add('text-gray-400', 'dark:text-gray-500');
+          btn.classList.remove('text-blue-600', 'dark:text-blue-400');
+        }
+      });
+
+      const titles = {
+        upcoming: 'Mes Colles',
+        all: "Toute l'année",
+        grades: 'Moyennes / 20',
+        ios: 'iPhone & Sync'
+      };
+      document.getElementById('headerTitle').textContent = titles[tab];
+      renderGlobalSubjectBar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * 8. MODALE SAISIE RAPIDE NOTE /20 & SUJET
+     */
+    function openDetailModal(id) {
+      const c = ALL_COLLES.find(item => item.id === id);
+      if (!c) return;
+      const meta = SUBJECT_META[c.subject];
+      const det = state.details[c.id] || { topic: '', grade: '' };
+      const isChecked = !!state.checked[c.id];
+      const currentGrade = parseGradeValue(det.grade);
+
+      document.getElementById('detailModalBody').innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl ${meta.badge} flex items-center justify-center text-2xl">${meta.emoji}</div>
+            <div>
+              <span class="text-xs font-extrabold text-gray-400">${c.weekCode} • ${c.parity}</span>
+              <h3 class="text-xl font-black">${c.subject}</h3>
+            </div>
+          </div>
+          <button onclick="closeDetailModal()" class="w-9 h-9 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center text-gray-500 font-bold">✕</button>
+        </div>
+
+        <div class="bg-ios-bg dark:bg-black/40 rounded-2xl p-3 space-y-1 text-xs font-semibold">
+          <p>📅 <strong>${formatFullDate(c.date)}</strong> • ⏰ <strong>${formatHour(c.start)} – ${formatHour(c.end)}</strong></p>
+          <p>👨‍🏫 <strong>${c.prof}</strong> • Salle <strong>${c.room}</strong></p>
+        </div>
+
+        <!-- Saisie Note sur 20 avec clavier numérique décimal iPhone -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="modalGradeInput" class="text-xs font-extrabold text-gray-700 dark:text-gray-200">Note obtenue (/20)</label>
+            ${currentGrade !== null ? `
+              <button onclick="clearColleGrade('${c.id}')" class="text-[11px] font-bold text-rose-500">Effacer la note</button>
+            ` : ''}
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="modalGradeInput" type="text" inputmode="decimal" value="${currentGrade !== null ? String(currentGrade).replace('.', ',') : ''}" placeholder="Ex: 14,5" class="w-full rounded-2xl bg-ios-bg dark:bg-black/40 border-2 border-blue-500/30 focus:border-blue-600 focus:outline-none px-4 py-3 text-xl font-black text-center" />
+            <span class="text-lg font-black text-gray-400 shrink-0">/ 20</span>
+          </div>
+          <p id="gradeErrorMsg" class="hidden text-[11px] font-bold text-rose-500">Entre une note valide entre 0 et 20.</p>
+        </div>
+
+        <!-- Champ Sujet / Commentaire -->
+        <div>
+          <label for="modalTopicInput" class="block text-xs font-extrabold text-gray-700 dark:text-gray-200 mb-1">Sujet / Programme de colle</label>
+          <input id="modalTopicInput" type="text" value="${(det.topic || '').replace(/"/g, '&quot;')}" placeholder="Ex: Chap. 5, Suites numériques, Plan..." class="w-full rounded-2xl bg-ios-bg dark:bg-black/40 border border-gray-200 dark:border-white/10 px-3.5 py-2.5 text-xs font-semibold" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button onclick="saveColleDetail('${c.id}')" class="tap-scale py-3.5 rounded-2xl bg-blue-600 text-white font-extrabold text-xs shadow-xs">
+            Enregistrer
+          </button>
+          <button onclick="exportSingleICS('${c.id}')" class="tap-scale py-3.5 rounded-2xl bg-blue-500/15 text-blue-600 dark:text-blue-400 font-extrabold text-xs">
+            + Calendrier (.ics)
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-gray-100 dark:border-white/10 text-center">
+          <button onclick="toggleColleChecked('${c.id}'); closeDetailModal();" class="text-xs font-extrabold ${isChecked ? 'text-gray-500' : 'text-emerald-600 dark:text-emerald-400'}">
+            ${isChecked ? 'Décocher cette colle' : '✓ Cocher cette colle comme faite'}
+          </button>
+        </div>
+      `;
+
+      const m = document.getElementById('detailModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const m = document.getElementById('detailModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function clearColleGrade(id) {
+      const input = document.getElementById('modalGradeInput');
+      if (input) {
+        input.value = '';
+        showToast('Champ vidé — appuie sur Enregistrer pour confirmer');
+      }
+    }
+
+    function saveColleDetail(id) {
+      const rawGrade = document.getElementById('modalGradeInput').value.trim();
+      const topic = document.getElementById('modalTopicInput').value.trim();
+      const errEl = document.getElementById('gradeErrorMsg');
+
+      let parsedGrade = null;
+      if (rawGrade !== '') {
+        parsedGrade = parseGradeValue(rawGrade);
+        if (parsedGrade === null) {
+          errEl.classList.remove('hidden');
+          return;
+        }
+      }
+      errEl.classList.add('hidden');
+
+      if (parsedGrade !== null || topic !== '') {
+        state.details[id] = {
+          grade: parsedGrade,
+          topic: topic
+        };
+        if (parsedGrade !== null) {
+          state.checked[id] = true;
+        }
+      } else {
+        delete state.details[id];
+      }
+
+      persistState();
+      closeDetailModal();
+      renderAll();
+      showToast(parsedGrade !== null ? `✓ Note ${formatGrade(parsedGrade)}/20 enregistrée` : 'Informations enregistrées ✓');
+    }
+
+    /**
+     * 9. EXPORTS iOS (.ICS, .HTML AUTONOME & SAUVEGARDE .JSON)
+     */
+    function toICSDate(d) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+    }
+
+    function createVEvent(c) {
+      const det = state.details[c.id] || {};
+      const topicLine = det.topic ? `\\nProgramme : ${det.topic}` : '';
+      const holidayLine = c.holidayWarning ? `\\nATTENTION : ${c.holidayWarning}` : '';
+      return [
+        'BEGIN:VEVENT',
+        `UID:ec1a-2027-a1-${c.id}@mescolles.ios`,
+        `DTSTAMP:${toICSDate(new Date())}`,
+        `DTSTART;TZID=Europe/Paris:${toICSDate(c.startDateTime)}`,
+        `DTEND;TZID=Europe/Paris:${toICSDate(c.endDateTime)}`,
+        `SUMMARY:Colle ${c.subject} (${c.prof}) - Salle ${c.room}`,
+        `LOCATION:Salle ${c.room}`,
+        `DESCRIPTION:Groupe A1 • ${c.weekCode} (${c.parity}) • ${c.prof}${holidayLine}${topicLine}`,
+        'BEGIN:VALARM',
+        'TRIGGER:-PT24H',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:Demain : Colle de ${c.subject} à ${formatHour(c.start)} (Salle ${c.room})`,
+        'END:VALARM',
+        'BEGIN:VALARM',
+        'TRIGGER:-PT1H',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:Dans 1h : Colle de ${c.subject} en salle ${c.room} (${c.prof})`,
+        'END:VALARM',
+        'END:VEVENT'
+      ].join('\r\n');
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportICS(mode) {
+      const now = getReferenceNow();
+      const list = mode === 'upcoming'
+        ? ALL_COLLES.filter(c => c.endDateTime >= now)
+        : ALL_COLLES;
+
+      if (list.length === 0) {
+        showToast('Aucune colle à exporter.');
+        return;
+      }
+
+      const calendar = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Mes Colles EC1A//Groupe A1//FR',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'X-WR-CALNAME:Colles EC1A (A1)',
+        'X-WR-TIMEZONE:Europe/Paris',
+        list.map(createVEvent).join('\r\n'),
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const filename = mode === 'upcoming' ? 'Colles_A_Venir_EC1A_A1.ics' : 'Colles_Annee_2026_2027_EC1A_A1.ics';
+      triggerDownload(calendar, filename, 'text/calendar;charset=utf-8');
+      showToast(`📅 ${list.length} colles prêtes pour Calendrier iOS (rappels 24h & 1h) !`);
+    }
+
+    function exportSingleICS(id) {
+      const c = ALL_COLLES.find(item => item.id === id);
+      if (!c) return;
+      const calendar = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Mes Colles EC1A//Groupe A1//FR',
+        'CALSCALE:GREGORIAN',
+        'X-WR-TIMEZONE:Europe/Paris',
+        createVEvent(c),
+        'END:VCALENDAR'
+      ].join('\r\n');
+      triggerDownload(calendar, `Colle_${c.subject}_${c.date}.ics`, 'text/calendar;charset=utf-8');
+      showToast(`📅 Rappel iOS créé pour ${c.subject} !`);
+    }
+
+    function downloadStandaloneHTML() {
+      const fullHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      triggerDownload(fullHTML, 'Mes_Colles_EC1A_A1.html', 'text/html;charset=utf-8');
+      showToast('Appli téléchargée : Mes_Colles_EC1A_A1.html');
+    }
+
+    function exportProgressJSON() {
+      const payload = {
+        app: 'Mes Colles EC1A - Groupe A1',
+        exportedAt: new Date().toISOString(),
+        checked: state.checked,
+        details: state.details
+      };
+      triggerDownload(JSON.stringify(payload, null, 2), 'Sauvegarde_Colles_Notes_A1.json', 'application/json');
+      showToast('Sauvegarde exportée (Sauvegarde_Colles_Notes_A1.json)');
+    }
+
+    function importProgressJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && typeof parsed.checked === 'object') {
+            state.checked = parsed.checked;
+            state.details = parsed.details || {};
+            persistState();
+            renderAll();
+            showToast('✓ Cases cochées et notes /20 restaurées !');
+          } else {
+            showToast('Fichier de sauvegarde invalide.');
+          }
+        } catch (err) {
+          showToast('Impossible de lire ce fichier JSON.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 2800);
+    }
+
+    window.addEventListener('online', updateNetworkBadge);
+    window.addEventListener('offline', updateNetworkBadge);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      generateIOSAppIcon();
+      registerInlineServiceWorker();
+      updateNetworkBadge();
+      renderAll();
+      setInterval(renderUpcomingTab, 30000);
+    });
+  </script>
+</body>
+</html>
